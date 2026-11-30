@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InvoiceFlow — Invoice review</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="layout">
+<aside>
+<div class="brand"><div class="mark">I<span>↗</span></div><div>InvoiceFlow<small>FINANCE WORKSPACE</small></div></div>
+<p class="label">WORKSPACE</p><div class="nav active">▤ &nbsp; Invoice review</div>
+<p class="label">PROCESS</p><div class="steps"><div><b>01</b><span>Import document</span></div><div><b>02</b><span>Review data</span></div><div><b>03</b><span>Validate & export</span></div></div>
+<div class="side-foot"><span class="dot"></span> Local workspace<p>Files are parsed in memory, not saved to disk.</p></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">DOCUMENT AUTOMATION / INVOICE REVIEW</div><h1>Invoice review</h1></div><span class="chip">● &nbsp; Draft workspace</span></header>
+<div class="content">
+<section class="hero"><div><div class="eyebrow teal">FROM PDF TO STRUCTURED DATA</div><h2>Make every invoice<br>accountable.</h2><p>Extract candidate values, verify each field, reconcile totals and export a structured XML draft.</p></div><div class="hero-icon" aria-hidden="true"><div class="paper"><strong>INVOICE</strong><i></i><i></i><i></i><span>✓</span></div></div></section>
+<div class="warning"><strong>Prototype only.</strong> XML exports are drafts, not certified XRechnung, ZUGFeRD or EN 16931 documents. Independent validation is required before business use.</div>
+<section class="panel">
+<div class="section-title"><div><span class="step">01</span><h2>Source document</h2></div><button id="demo" type="button" class="secondary">Load fictional sample</button></div>
+<label id="drop" class="upload" tabindex="0"><input id="pdf" type="file" accept=".pdf,application/pdf" hidden><span class="upload-mark">↥</span><strong>Drop your invoice PDF or choose a file</strong><small>Text-based PDF · max. 10 MB / 80 pages</small></label>
+<p id="source-status" class="muted" role="status">No source loaded. You can also enter values manually.</p>
+<div id="evidence" class="evidence"></div><details id="raw-area" hidden><summary>View extracted source text</summary><pre id="raw"></pre></details>
+</section>
+<form id="review-form">
+<section class="panel">
+<div class="section-title"><div><span class="step">02</span><h2>Review invoice details</h2></div><span class="chip">EUR · Standard-rated lines only</span></div>
+<div class="fields two"><label>Invoice number<input id="invoice_id" maxlength="80" placeholder="INV-2026-001"></label><label>Issue date<input id="issue_date" type="date"></label></div>
+<div class="parties"><fieldset><legend>Supplier</legend><div class="fields"><label>Name<input id="supplier_name" maxlength="200"></label><label>Street<input id="supplier_street" maxlength="200"></label><div class="fields two"><label>Postcode<input id="supplier_postcode" maxlength="30"></label><label>City<input id="supplier_city" maxlength="200"></label></div><label>Country code<input id="supplier_country" value="DE" maxlength="2"></label><label>VAT ID (optional)<input id="supplier_vat_id" maxlength="40"></label></div></fieldset><fieldset><legend>Customer</legend><div class="fields"><label>Name<input id="customer_name" maxlength="200"></label><label>Street<input id="customer_street" maxlength="200"></label><div class="fields two"><label>Postcode<input id="customer_postcode" maxlength="30"></label><label>City<input id="customer_city" maxlength="200"></label></div><label>Country code<input id="customer_country" value="DE" maxlength="2"></label><label>VAT ID (optional)<input id="customer_vat_id" maxlength="40"></label></div></fieldset></div>
+<h3>Line items</h3><p class="muted">Enter the line items from the original PDF. Tax rates must be verified manually. Quantities use the piece (C62) unit.</p>
+<div class="scroll"><table><thead><tr><th>Description</th><th>Quantity</th><th>Unit price (€)</th><th>VAT (%)</th><th></th></tr></thead><tbody id="lines"></tbody></table></div><button type="button" class="secondary" id="add-line">+ Add line item</button>
+<h3>Totals from the original document</h3><p class="muted">Optional reconciliation values, not calculated automatically from the PDF.</p><div class="fields three"><label>Net (€)<input id="expected_net" type="number" min="0" step=".01"></label><label>VAT (€)<input id="expected_tax" type="number" min="0" step=".01"></label><label>Gross (€)<input id="expected_gross" type="number" min="0" step=".01"></label></div>
+</section>
+<section class="panel">
+<div class="section-title"><div><span class="step">03</span><h2>Validation & export</h2></div><span id="result-chip" class="chip">Not checked</span></div>
+<div class="metrics"><div><small>CALCULATED NET</small><strong id="net">—</strong></div><div><small>CALCULATED TAX</small><strong id="tax">—</strong></div><div class="total"><small>CALCULATED GROSS</small><strong id="gross">—</strong></div></div>
+<div id="issues" class="issues" aria-live="polite"></div>
+<label class="review-check"><input type="checkbox" id="confirmed"> I have checked the invoice values against the original source document.</label>
+<div class="actions"><button class="secondary" type="submit" id="validate">Validate draft</button><button class="primary" type="button" id="export" disabled>↓ Export XML draft</button></div>
+<p class="muted">Only selected completeness and arithmetic checks are performed. Export does not establish legal or standard compliance.</p>
+</section>
+</form>
+<footer>InvoiceFlow · Local-first portfolio project</footer>
+</div>
+</main></div>
+<script src="/static/app.js" defer></script>
+</body></html>
